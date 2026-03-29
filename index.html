@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaura Mobile Detailing | Premium Car Detailing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<link rel="stylesheet" href="animations.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap');
+  body { font-family: 'Inter', sans-serif; }
+  h1, h2, h3, h4 { font-family: 'Playfair Display', sans-serif; }
+
+  .hero-bg {
+    background: linear-gradient(rgba(9,9,14,0.72), rgba(9,9,14,0.85)), 
+                url('https://images.unsplash.com/photo-1609521263047-f8f205293f24?ixlib=rb-4.0.3&auto=format&fit=crop&q=80') center/cover no-repeat;
+    position: relative;
+    overflow: hidden;
+  }
+  .services-bg {
+    background: linear-gradient(rgba(9,9,14,0.82), rgba(9,9,14,0.90)), 
+                url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&q=80') center/cover no-repeat;
+  }
+  .about-bg {
+    background: linear-gradient(rgba(9,9,14,0.82), rgba(9,9,14,0.90)), 
+                url('https://images.unsplash.com/photo-1600585154340-be6161a56a9c?ixlib=rb-4.0.3&auto=format&fit=crop&q=80') center/cover no-repeat;
+  }
+  .pricing-bg {
+    background: linear-gradient(rgba(9,9,14,0.82), rgba(9,9,14,0.90)), 
+                url('https://images.unsplash.com/photo-1581235720704-06d3acfcb36f?ixlib=rb-4.0.3&auto=format&fit=crop&q=80') center/cover no-repeat;
+  }
+
+  /* Legacy compat */
+  .animate-on-scroll { opacity:0; transform:translateY(60px); transition:all 1s cubic-bezier(0.25,0.1,0.25,1); }
+  .animate-on-scroll.visible { opacity:1; transform:translateY(0); }
+  .service-card { transition: all 0.6s cubic-bezier(0.34,1.56,0.64,1); }
+  .service-card:hover { transform:translateY(-18px) scale(1.05); box-shadow:0 35px 80px -20px rgba(20,184,166,0.3); }
+</style>
+</head>
+<body class="bg-zinc-950 text-zinc-200 bg-grid">
+  <!-- Scroll progress bar -->
+  <div id="scroll-progress"></div>
+  <!-- Particle canvas -->
+  <canvas id="particles-canvas"></canvas>
+  <!-- Glowing orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 bg-zinc-900 border-b border-zinc-800">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+<img src="logo.png.jpeg" alt="Kaura Mobile Detailing" class="h-11">
+        <span class="text-2xl font-bold">Kaura Detailing</span>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-8 font-medium">
+        <a href="index.html" class="hover:text-teal-400">Home</a>
+        <a href="services.html" class="hover:text-teal-400">Services</a>
+        <a href="about.html" class="hover:text-teal-400">About Us</a>
+        <a href="pricing.html" class="hover:text-teal-400">Pricing</a>
+        <a href="contact.html" class="hover:text-teal-400">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <a href="tel:+17786369441" class="hidden md:flex items-center gap-2 hover:text-teal-400">
+          <i class="fas fa-phone"></i> +1-778-636-9441
+        </a>
+        <button onclick="openBookingPopup()" class="bg-teal-600 hover:bg-teal-500 px-8 py-3 rounded-full font-semibold">Book Now</button>
+        <button id="mobile-btn" class="md:hidden text-3xl"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-zinc-900 px-6 py-4 border-t">
+      <a href="index.html" class="block py-3">Home</a>
+      <a href="services.html" class="block py-3">Services</a>
+      <a href="about.html" class="block py-3">About Us</a>
+      <a href="pricing.html" class="block py-3">Pricing</a>
+      <a href="contact.html" class="block py-3">Contact</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero-bg hero-parallax min-h-screen flex items-center relative overflow-hidden">
+    <div class="shimmer-line"></div>
+    <div class="max-w-7xl mx-auto px-6 text-center relative z-10">
+      <div class="float-badge inline-block bg-teal-600/20 border border-teal-500/40 text-teal-300 text-sm px-5 py-2 rounded-full mb-8 tracking-widest uppercase">Lower Mainland's #1 Mobile Detailing</div>
+      <h1 class="hero-title text-5xl md:text-7xl font-bold leading-tight mb-6">Bring back the feeling<br>of the new car</h1>
+      <p class="hero-subtitle text-2xl text-zinc-300 mb-10">Professional Mobile Detailing in Lower Mainland<br>
+      <span class="text-teal-400">ANYTIME • ANYWHERE • AT YOUR LOCATION</span></p>
+      <div class="hero-cta">
+        <button onclick="openBookingPopup()" class="pulse-ring relative bg-teal-600 hover:bg-teal-500 px-12 py-6 rounded-full text-xl font-semibold transition-all hover:scale-105">Book Now - Get 15% OFF</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+<section id="services" class="py-24 services-bg relative">
+  <div class="section-divider"></div>
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+      <h2 class="text-5xl font-bold mb-4 section-heading">Our Services</h2>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 stagger">
+      <div onclick="openBookingWithService('Ceramic Coating', 699)" class="service-card card-hover glow-border bg-zinc-800 p-10 rounded-3xl cursor-pointer text-center border border-zinc-700">
+        <div class="text-6xl mb-8 text-teal-400"><i class="fas fa-spray-can"></i></div>
+        <h3 class="text-3xl font-semibold mb-4">Ceramic Coating</h3>
+        <p class="text-zinc-400">Long-lasting premium protection</p>
+      </div>
+      <div onclick="openBookingWithService('Full Interior + Exterior', 549)" class="service-card card-hover glow-border bg-zinc-800 p-10 rounded-3xl cursor-pointer text-center border border-zinc-700">
+        <div class="text-6xl mb-8 text-teal-400"><i class="fas fa-car-side"></i></div>
+        <h3 class="text-3xl font-semibold mb-4">Full Interior + Exterior</h3>
+        <p class="text-zinc-400">Complete detailing package</p>
+      </div>
+      <div onclick="openBookingWithService('Interior Detailing', 449)" class="service-card card-hover glow-border bg-zinc-800 p-10 rounded-3xl cursor-pointer text-center border border-zinc-700">
+        <div class="text-6xl mb-8 text-teal-400"><i class="fas fa-couch"></i></div>
+        <h3 class="text-3xl font-semibold mb-4">Interior Detailing</h3>
+        <p class="text-zinc-400">Deep interior cleaning</p>
+      </div>
+      <div onclick="openBookingWithService('Exterior Detailing', 249)" class="service-card card-hover glow-border bg-zinc-800 p-10 rounded-3xl cursor-pointer text-center border border-zinc-700">
+        <div class="text-6xl mb-8 text-teal-400"><i class="fas fa-paint-brush"></i></div>
+        <h3 class="text-3xl font-semibold mb-4">Exterior Detailing</h3>
+        <p class="text-zinc-400">Exterior wash and polish</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- ABOUT -->
+<section id="about" class="py-24 about-bg relative">
+  <div class="section-divider"></div>
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+      <div class="reveal left">
+        <h2 class="text-5xl font-bold leading-tight mb-8 section-heading" style="text-align:left">Get in and come out with a nice detailed car</h2>
+        <p class="text-zinc-300 text-lg leading-relaxed">
+          We are a professional mobile detailing service in the Lower Mainland. 
+          Our experienced team brings showroom shine directly to your doorstep with premium products and careful attention to detail.
+        </p>
+      </div>
+      <div class="grid grid-cols-3 gap-8 text-center stagger">
+        <div class="bg-zinc-800/60 backdrop-blur p-6 rounded-2xl border border-zinc-700">
+          <div class="text-5xl font-bold text-teal-400 stat-num" data-count="5" data-suffix="★">0★</div>
+          <div class="mt-3 text-zinc-400">Google Reviews</div>
+        </div>
+        <div class="bg-zinc-800/60 backdrop-blur p-6 rounded-2xl border border-zinc-700">
+          <div class="text-5xl font-bold text-teal-400 stat-num" data-count="4" data-suffix="+">0+</div>
+          <div class="mt-3 text-zinc-400">Years Experience</div>
+        </div>
+        <div class="bg-zinc-800/60 backdrop-blur p-6 rounded-2xl border border-zinc-700">
+          <div class="text-5xl font-bold text-teal-400 stat-num" data-count="1000" data-suffix="+">0+</div>
+          <div class="mt-3 text-zinc-400">Happy Customers</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="py-24 pricing-bg relative">
+  <div class="section-divider"></div>
+  <div class="max-w-7xl mx-auto px-6 text-center">
+    <div class="reveal">
+      <h2 class="text-5xl font-bold mb-4 section-heading">Affordable Packages</h2>
+      <p class="text-zinc-400 mb-12">Starting prices • Save $50 on most packages</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8 stagger">
+      <div class="card-hover glow-border bg-zinc-800 p-10 rounded-3xl border border-zinc-700">
+        <h4 class="text-2xl font-semibold mb-6">Interior Detail</h4>
+        <div class="text-5xl font-bold mb-8 text-teal-400">$449</div>
+        <button onclick="openBookingWithService('Interior Detailing', 449)" class="w-full bg-teal-600 hover:bg-teal-500 py-4 rounded-2xl font-semibold transition-all hover:scale-105">Choose Package</button>
+      </div>
+      <div class="card-hover glow-border bg-zinc-800 p-10 rounded-3xl border border-zinc-700">
+        <h4 class="text-2xl font-semibold mb-6">Exterior Detail</h4>
+        <div class="text-5xl font-bold mb-8 text-teal-400">$249</div>
+        <button onclick="openBookingWithService('Exterior Detailing', 249)" class="w-full bg-teal-600 hover:bg-teal-500 py-4 rounded-2xl font-semibold transition-all hover:scale-105">Choose Package</button>
+      </div>
+      <div class="card-hover glow-border bg-zinc-800 p-10 rounded-3xl border border-teal-500 relative">
+        <div class="float-badge absolute -top-4 left-1/2 -translate-x-1/2 bg-teal-600 text-xs px-4 py-1 rounded-full">Most Popular</div>
+        <h4 class="text-2xl font-semibold mb-6">Ceramic Coating</h4>
+        <div class="text-5xl font-bold mb-8 text-teal-400">$699</div>
+        <button onclick="openBookingWithService('Ceramic Coating', 699)" class="w-full bg-teal-600 hover:bg-teal-500 py-4 rounded-2xl font-semibold transition-all hover:scale-105">Choose Package</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why" class="py-24 bg-zinc-900 relative">
+  <div class="section-divider"></div>
+  <div class="max-w-7xl mx-auto px-6 text-center">
+    <h2 class="text-5xl font-bold mb-12 reveal section-heading">Why Choose Us</h2>
+    <div class="grid md:grid-cols-3 gap-10 stagger">
+      <div class="card-hover glow-border bg-zinc-800/60 backdrop-blur p-10 rounded-3xl border border-zinc-700">
+        <div class="text-6xl mb-6 text-teal-400"><i class="fas fa-calendar-check"></i></div>
+        <h4 class="text-2xl font-semibold mb-4">Easy Scheduling</h4>
+        <p class="text-zinc-400">Book online in minutes. Same day service available.</p>
+      </div>
+      <div class="card-hover glow-border bg-zinc-800/60 backdrop-blur p-10 rounded-3xl border border-zinc-700">
+        <div class="text-6xl mb-6 text-teal-400"><i class="fas fa-users"></i></div>
+        <h4 class="text-2xl font-semibold mb-4">Experienced Team</h4>
+        <p class="text-zinc-400">3+ years experienced detailers using premium products.</p>
+      </div>
+      <div class="card-hover glow-border bg-zinc-800/60 backdrop-blur p-10 rounded-3xl border border-zinc-700">
+        <div class="text-6xl mb-6 text-teal-400"><i class="fas fa-shield-alt"></i></div>
+        <h4 class="text-2xl font-semibold mb-4">Quality Promise</h4>
+        <p class="text-zinc-400">We guarantee your satisfaction with every service.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- PREMIUM BOOKING POPUP -->
+  <!-- PREMIUM BOOKING POPUP (Improved Version) -->
+  <!-- IMPROVED PREMIUM BOOKING POPUP -->
+  <div id="booking-popup" class="hidden fixed inset-0 bg-black/95 z-[100] flex items-center justify-center p-4">
+    <div class="bg-zinc-900 rounded-3xl w-full max-w-3xl max-h-[94vh] overflow-hidden shadow-2xl border border-zinc-700">
+      <div class="flex items-center justify-between px-8 py-7 border-b border-zinc-700 bg-zinc-950">
+        <h3 class="text-3xl font-bold">Book Your Detailing</h3>
+        <button onclick="closeBookingPopup()" class="text-4xl text-zinc-400 hover:text-white transition">✕</button>
+      </div>
+
+      <div class="p-8 overflow-y-auto" style="max-height: calc(94vh - 85px);">
+
+        <!-- Step 1: Service -->
+        <div id="step-1" class="booking-step">
+          <h4 class="text-xl font-semibold mb-8 text-center">1. Choose Your Service</h4>
+          <div class="grid md:grid-cols-2 gap-6">
+            <button onclick="selectService(this)" data-service="Ceramic Coating" data-price="699" class="service-btn p-8 border-2 border-zinc-700 hover:border-teal-400 rounded-3xl text-left transition-all">Ceramic Coating - $699</button>
+            <button onclick="selectService(this)" data-service="Full Interior + Exterior" data-price="549" class="service-btn p-8 border-2 border-zinc-700 hover:border-teal-400 rounded-3xl text-left transition-all">Full Interior + Exterior - $549</button>
+            <button onclick="selectService(this)" data-service="Interior Detailing" data-price="449" class="service-btn p-8 border-2 border-zinc-700 hover:border-teal-400 rounded-3xl text-left transition-all">Interior Detailing - $449</button>
+            <button onclick="selectService(this)" data-service="Exterior Detailing" data-price="249" class="service-btn p-8 border-2 border-zinc-700 hover:border-teal-400 rounded-3xl text-left transition-all">Exterior Detailing - $249</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Vehicle -->
+        <div id="step-2" class="booking-step hidden">
+          <h4 class="text-xl font-semibold mb-8 text-center">2. Select Vehicle Type</h4>
+          <div class="grid grid-cols-2 gap-6">
+            <button onclick="selectVehicle(this)" data-vehicle="Car" class="vehicle-btn p-10 border-2 border-zinc-700 hover:border-teal-400 rounded-3xl text-center transition-all">Car / Sedan</button>
+            <button onclick="selectVehicle(this)" data-vehicle="SUV" class="vehicle-btn p-10 border-2 border-zinc-700 hover:border-teal-400 rounded-3xl text-center transition-all">SUV / Crossover</button>
+            <button onclick="selectVehicle(this)" data-vehicle="Pickup" class="vehicle-btn p-10 border-2 border-zinc-700 hover:border-teal-400 rounded-3xl text-center transition-all">Pickup Truck</button>
+            <button onclick="selectVehicle(this)" data-vehicle="Van" class="vehicle-btn p-10 border-2 border-zinc-700 hover:border-teal-400 rounded-3xl text-center transition-all">Van / Minivan</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Summary -->
+        <div id="step-3" class="booking-step hidden">
+          <h4 class="text-xl font-semibold mb-8 text-center">3. Booking Summary</h4>
+          <div id="summary-content" class="bg-zinc-800 p-8 rounded-3xl mb-10 text-lg"></div>
+          <button onclick="goToNextStep(4)" class="w-full bg-teal-600 hover:bg-teal-500 py-5 rounded-3xl font-semibold text-lg">Continue to Date & Time</button>
+        </div>
+
+        <!-- Step 4: Date & Time (Mandatory) -->
+        <div id="step-4" class="booking-step hidden">
+          <h4 class="text-xl font-semibold mb-8 text-center">4. Choose Date & Time</h4>
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm text-zinc-400 mb-3">Preferred Date <span class="text-red-400">*</span></label>
+              <input type="date" id="booking-date" required class="w-full bg-zinc-800 border border-zinc-700 rounded-3xl px-6 py-5 text-lg">
+            </div>
+            <div>
+              <label class="block text-sm text-zinc-400 mb-3">Time Slot <span class="text-red-400">*</span></label>
+              <select id="booking-time" required class="w-full bg-zinc-800 border border-zinc-700 rounded-3xl px-6 py-5 text-lg">
+                <option value="">Select time slot</option>
+                <option value="09:00 AM - 11:00 AM">09:00 AM - 11:00 AM</option>
+                <option value="11:00 AM - 01:00 PM">11:00 AM - 01:00 PM</option>
+                <option value="01:00 PM - 03:00 PM">01:00 PM - 03:00 PM</option>
+                <option value="03:00 PM - 05:00 PM">03:00 PM - 05:00 PM</option>
+              </select>
+            </div>
+          </div>
+          <button onclick="goToNextStep(5)" class="mt-10 w-full bg-teal-600 hover:bg-teal-500 py-5 rounded-3xl font-semibold text-lg">Continue to Contact Details</button>
+        </div>
+
+        <!-- Step 5: Contact Form -->
+        <div id="step-5" class="booking-step hidden">
+          <h4 class="text-xl font-semibold mb-8 text-center">5. Your Contact Information</h4>
+          <form id="contact-form" onsubmit="submitBooking(event)" class="space-y-6">
+            <input type="text" id="name" placeholder="Full Name" required class="w-full bg-zinc-800 border border-zinc-700 rounded-3xl px-6 py-5 text-lg">
+            <input type="tel" id="phone" placeholder="Phone Number" required class="w-full bg-zinc-800 border border-zinc-700 rounded-3xl px-6 py-5 text-lg">
+            <input type="email" id="email" placeholder="Email Address" required class="w-full bg-zinc-800 border border-zinc-700 rounded-3xl px-6 py-5 text-lg">
+            <textarea id="notes" rows="4" placeholder="Any special requests..." class="w-full bg-zinc-800 border border-zinc-700 rounded-3xl px-6 py-5 text-lg"></textarea>
+            <button type="submit" class="w-full bg-teal-600 hover:bg-teal-500 py-6 rounded-3xl font-semibold text-xl">Confirm Booking Request</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Success Screen -->
+      <div id="success-message" class="hidden p-16 text-center">
+        <div class="text-8xl mb-8">🎉</div>
+        <h3 class="text-4xl font-bold mb-4">Thank You!</h3>
+        <p class="text-xl text-zinc-400">Your booking request has been received.<br>We will contact you shortly to confirm the slot.</p>
+        <button onclick="closeBookingPopup()" class="mt-12 bg-zinc-700 hover:bg-zinc-600 px-12 py-5 rounded-3xl font-medium">Close Window</button>
+      </div>
+    </div>
+  </div>  
+  <!-- IMPROVED FOOTER with Kushan Digital Agency -->
+  <footer class="bg-black py-16 border-t border-zinc-800">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-4 gap-10">
+        <div>
+          <div class="flex items-center gap-3 mb-6">
+            <img src="https://604mobiledetailing.com/wp-content/uploads/2024/06/cropped-3.png" alt="Logo" class="h-10">
+            <span class="text-2xl font-bold">Kaura Detailing</span>
+          </div>
+          <p class="text-zinc-400">Premium mobile car detailing service in the Lower Mainland. We come to you.</p>
+        </div>
+
+        <div>
+          <h4 class="font-semibold mb-4">Quick Links</h4>
+          <ul class="space-y-3 text-zinc-400">
+            <li><a href="index.html" class="hover:text-teal-400">Home</a></li>
+            <li><a href="services.html" class="hover:text-teal-400">Services</a></li>
+            <li><a href="about.html" class="hover:text-teal-400">About Us</a></li>
+            <li><a href="pricing.html" class="hover:text-teal-400">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold mb-4">Services</h4>
+          <ul class="space-y-3 text-zinc-400">
+            <li><a href="#" onclick="openBookingWithService('Ceramic Coating', 699)" class="hover:text-teal-400">Ceramic Coating</a></li>
+            <li><a href="#" onclick="openBookingWithService('Full Interior + Exterior', 549)" class="hover:text-teal-400">Full Detail</a></li>
+            <li><a href="#" onclick="openBookingWithService('Interior Detailing', 449)" class="hover:text-teal-400">Interior Detailing</a></li>
+            <li><a href="#" onclick="openBookingWithService('Exterior Detailing', 249)" class="hover:text-teal-400">Exterior Detailing</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold mb-4">Contact</h4>
+          <p class="text-zinc-400">
+            <a href="tel:+17786369441" class="hover:text-teal-400">+1-778-636-9441</a><br>
+            Lower Mainland, BC<br>
+            Available 7 days a week
+          </p>
+          <div class="mt-6">
+            <button onclick="openBookingPopup()" class="bg-teal-600 hover:bg-teal-500 px-6 py-3 rounded-full text-sm font-medium">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-zinc-800 mt-12 pt-8 text-center text-zinc-500 text-sm">
+        © 2026 Kaura Mobile Detailing • All Rights Reserved<br>
+        Developed by <span class="text-teal-400">Kushan Digital Agency</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize EmailJS
+    emailjs.init("vRT4qoZm5iwR3-Uf2");
+
+    let selectedService = "";
+    let selectedPrice = 0;
+    let selectedVehicle = "";
+
+    function openBookingPopup() {
+      document.getElementById('booking-popup').classList.remove('hidden');
+      document.querySelectorAll('.booking-step').forEach(s => s.classList.add('hidden'));
+      document.getElementById('step-1').classList.remove('hidden');
+    }
+
+    function openBookingWithService(service, price) {
+      selectedService = service;
+      selectedPrice = price;
+      openBookingPopup();
+    }
+
+    function closeBookingPopup() {
+      document.getElementById('booking-popup').classList.add('hidden');
+    }
+
+    function selectService(btn) {
+      selectedService = btn.getAttribute('data-service');
+      selectedPrice = parseInt(btn.getAttribute('data-price'));
+      document.querySelectorAll('.service-btn').forEach(b => b.classList.remove('border-teal-400'));
+      btn.classList.add('border-teal-400');
+
+      setTimeout(() => {
+        document.getElementById('step-1').classList.add('hidden');
+        document.getElementById('step-2').classList.remove('hidden');
+      }, 300);
+    }
+
+    function selectVehicle(btn) {
+      selectedVehicle = btn.getAttribute('data-vehicle');
+      document.querySelectorAll('.vehicle-btn').forEach(b => b.classList.remove('border-teal-400'));
+      btn.classList.add('border-teal-400');
+
+      document.getElementById('step-2').classList.add('hidden');
+      document.getElementById('step-3').classList.remove('hidden');
+
+      document.getElementById('summary-content').innerHTML = `
+        <p><strong>Service:</strong> ${selectedService} - $${selectedPrice}</p>
+        <p><strong>Vehicle:</strong> ${selectedVehicle}</p>
+      `;
+    }
+
+    function goToNextStep(step) {
+      if (step === 5) {
+        const date = document.getElementById('booking-date').value;
+        const time = document.getElementById('booking-time').value;
+        if (!date || !time) {
+          alert("Please select both Date and Time before proceeding.");
+          return;
+        }
+      }
+      document.querySelectorAll('.booking-step').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`step-${step}`).classList.remove('hidden');
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const email = document.getElementById('email').value;
+      const date = document.getElementById('booking-date').value;
+      const time = document.getElementById('booking-time').value;
+      const notes = document.getElementById('notes').value || "No special requests";
+
+      const bookingData = {
+        name: name,
+        phone: phone,
+        email: email,
+        service: selectedService,
+        price: selectedPrice,
+        vehicle: selectedVehicle,
+        date: date,
+        time: time,
+        notes: notes
+      };
+
+      // Send to Admin
+      emailjs.send("service_x65vgcq", "template_pwbznmd", bookingData)
+        .then(() => console.log("Admin notified"))
+        .catch(err => console.log("Admin email error:", err));
+
+      // Send confirmation to User
+      emailjs.send("service_x65vgcq", "template_cra6stq", bookingData)
+        .then(() => console.log("User confirmation sent"))
+        .catch(err => console.log("User email error:", err));
+
+      // Show success
+      document.getElementById('step-5').classList.add('hidden');
+      document.getElementById('success-message').classList.remove('hidden');
+    }
+
+    // Mobile menu
+    document.getElementById('mobile-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+
+        function openEnquiryPopup() {
+      document.getElementById('enquiry-popup').classList.remove('hidden');
+    }
+
+    function closeEnquiryPopup() {
+      document.getElementById('enquiry-popup').classList.add('hidden');
+    }
+
+    function closeEnquirySuccess() {
+      document.getElementById('enquiry-success').classList.add('hidden');
+    }
+
+    function submitEnquiry(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('enq-name').value;
+      const phone = document.getElementById('enq-phone').value;
+      const email = document.getElementById('enq-email').value;
+      const message = document.getElementById('enq-message').value;
+
+      const enquiryData = {
+        name: name,
+        phone: phone,
+        email: email,
+        message: message,
+        type: "General Enquiry"
+      };
+
+      emailjs.send("service_x65vgcq", "template_pwbznmd", enquiryData);
+      emailjs.send("service_x65vgcq", "template_cra6stq", enquiryData);
+
+      closeEnquiryPopup();
+      document.getElementById('enquiry-success').classList.remove('hidden');
+    }
+
+
+    // Scroll Animation
+    function handleScroll() {
+      document.querySelectorAll('.animate-on-scroll').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= window.innerHeight * 0.85) {
+          el.classList.add('visible');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('load', handleScroll);
+
+
+        // Scroll Animation
+    function handleScroll() {
+      document.querySelectorAll('.animate-on-scroll').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= window.innerHeight * 0.85) {
+          el.classList.add('visible');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('load', handleScroll);
+
+
+  </script>
+
+  
+  <!-- FLOATING MESSAGE BUTTON -->
+  <button onclick="openEnquiryPopup()" 
+          class="fixed bottom-8 right-8 bg-green-500 hover:bg-green-600 w-16 h-16 rounded-full flex items-center justify-center shadow-2xl text-white text-3xl z-[200] transition-all hover:scale-110">
+    ✉️
+  </button>
+
+  <!-- SMALLER ENQUIRY POPUP -->
+  <div id="enquiry-popup" class="hidden fixed inset-0 bg-black/90 z-[300] flex items-center justify-center p-4">
+    <div class="bg-zinc-900 rounded-3xl w-full max-w-md overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-5 border-b border-zinc-700">
+        <h3 class="text-2xl font-semibold">Send us a Message</h3>
+        <button onclick="closeEnquiryPopup()" class="text-3xl text-zinc-400 hover:text-white">✕</button>
+      </div>
+
+      <div class="p-6">
+        <form id="enquiry-form" onsubmit="submitEnquiry(event)" class="space-y-5">
+          <input type="text" id="enq-name" placeholder="Your Full Name" required 
+                 class="w-full bg-zinc-800 border border-zinc-700 rounded-3xl px-5 py-4">
+
+          <input type="tel" id="enq-phone" placeholder="Phone Number" required 
+                 class="w-full bg-zinc-800 border border-zinc-700 rounded-3xl px-5 py-4">
+
+          <input type="email" id="enq-email" placeholder="Email Address" required 
+                 class="w-full bg-zinc-800 border border-zinc-700 rounded-3xl px-5 py-4">
+
+          <textarea id="enq-message" rows="4" placeholder="Write your message or enquiry here..." required
+                    class="w-full bg-zinc-800 border border-zinc-700 rounded-3xl px-5 py-4"></textarea>
+
+          <button type="submit" 
+                  class="w-full bg-teal-600 hover:bg-teal-500 py-5 rounded-3xl font-semibold text-lg mt-2">
+            Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENQUIRY SUCCESS -->
+  <div id="enquiry-success" class="hidden fixed inset-0 bg-black/90 z-[300] flex items-center justify-center p-4">
+    <div class="bg-zinc-900 rounded-3xl w-full max-w-sm text-center p-10">
+      <div class="text-6xl mb-6">✅</div>
+      <h3 class="text-2xl font-bold mb-3">Message Sent!</h3>
+      <p class="text-zinc-400">Thank you! We'll get back to you soon.</p>
+      <button onclick="closeEnquirySuccess()" 
+              class="mt-8 bg-zinc-700 hover:bg-zinc-600 px-8 py-3 rounded-3xl font-medium">
+        Close
+      </button>
+    </div>
+  </div>
+
+
+
+  <script src="animations.js"></script>
+</body>
+</html>
+
+
